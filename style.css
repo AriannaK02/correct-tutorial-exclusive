@@ -680,6 +680,7 @@ footer .container {
 
 .footer__logo--img {
   width: 70px;
+  color:#dcdfe6
 }
 
 .footer__social--list {
@@ -693,6 +694,7 @@ footer .container {
 }
 
 .footer__social--link,
+.footer__social--label,
 .footer__copyright {
   color: white;
 }
