@@ -2,6 +2,30 @@ let isModalOpen = false;
 let contrastToggle = false;
 const scaleFactor = 1 / 20;
 
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    contrastToggle = true;
+    document.body.classList.add("dark-theme");
+  }
+  updateThemeToggle();
+});
+
+function updateThemeToggle() {
+  const themeToggle = document.querySelector("#theme-toggle");
+  if (!themeToggle) return;
+
+  const icon = themeToggle.querySelector("i");
+  const text = themeToggle.querySelector(".theme-toggle__text");
+  themeToggle.setAttribute("aria-pressed", String(contrastToggle));
+  themeToggle.setAttribute(
+    "aria-label",
+    contrastToggle ? "Switch to light mode" : "Switch to dark mode"
+  );
+  icon.textContent = contrastToggle ? "☀" : "◐";
+  text.textContent = contrastToggle ? "Light mode" : "Dark mode";
+}
+
 function moveBackground(event) {
   const shapes = document.querySelectorAll(".shape");
   const x = event.clientX * scaleFactor;
@@ -18,11 +42,14 @@ function moveBackground(event) {
 function toggleContrast() {
   contrastToggle = !contrastToggle;
   if (contrastToggle) {
-    document.body.classList += " dark-theme"
+    document.body.classList.add("dark-theme");
+    localStorage.setItem("theme", "dark");
   }
   else {
-    document.body.classList.remove("dark-theme")
+    document.body.classList.remove("dark-theme");
+    localStorage.setItem("theme", "light");
   }
+  updateThemeToggle();
 }
 
 function contact(event) {
