@@ -1,6 +1,32 @@
 let isModalOpen = false;
 let contrastToggle = false;
 const scaleFactor = 1 / 20;
+function toggleContrast() {
+  document.body.classList +
+
+
+function contact(event) {
+  event.preventDefault();
+  const loading = document.querySelector(".modal__overlay--loading");
+  const success = document.querySelector(".modal__overlay--success");
+  loading.classList.add("modal__overlay--visible");
+  emailjs
+    .sendForm(
+      "service_0x7g1qj",
+      "template_3v8k4qf",
+      event.target,
+    )
+    .then(() => {
+      loading.classList.remove("modal__overlay--visible");
+      success.classList.add("modal__overlay--visible");
+    })
+    .catch(() => {
+      loading.classList.remove("modal__overlay--visible");
+      alert(
+        "The email service is temporarily unavailable. Please contact me directly at [ariannakidwell1998@gmail.com]."
+      );
+    });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const savedTheme = localStorage.getItem("theme");
@@ -56,25 +82,18 @@ function contact(event) {
   event.preventDefault();
   const loading = document.querySelector(".modal__overlay--loading");
   const success = document.querySelector(".modal__overlay--success");
-  loading.classList += " modal__overlay--visible";
-  emailjs
-    .sendForm(
-      "service_80ih0if",
-      "template_d9refyl",
-      event.target,
-      "user_K1PoFs8pB2YVWStDxrUls"
-    )
-    .then(() => {
-      loading.classList.remove("modal__overlay--visible");
-      success.classList += " modal__overlay--visible";
-    })
-    .catch(() => {
-      loading.classList.remove("modal__overlay--visible");
-      alert(
-        "The email service is temporarily unavailable. Please contact me directly on email@email.com"
-      );
-    });
+  const form = event.target;
+  loading.classList.add("modal__overlay--visible");
+
+  fetch(form.action, {
+    method: "POST",
+    headers: {
+      Accept: "application/json"
+    },
+    body: new FormData(form)
+  });
 }
+
 
 function toggleModal() {
   if (isModalOpen) {
@@ -82,5 +101,5 @@ function toggleModal() {
     return document.body.classList.remove("modal--open");
   }
   isModalOpen = true;
-  document.body.classList += " modal--open";
+  document.body.classList.add("modal--open");
 }
